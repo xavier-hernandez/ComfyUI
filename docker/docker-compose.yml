@@ -19,11 +19,11 @@ services:
       - "8188:8188"
 
     volumes:
-      - ./data/config:/config
-      - ./data/models:/models
-      - ./data/input:/input
-      - ./data/output:/output
-      - ./data/custom_nodes:/custom_nodes
+      - /mnt/user/comfyui-intel/config:/config
+      - /mnt/user/comfyui-intel/models:/models
+      - /mnt/user/comfyui-intel/input:/input
+      - /mnt/user/comfyui-intel/output:/output
+      - /mnt/user/comfyui-intel/custom_nodes:/custom_nodes
 
     environment:
       COMFYUI_PORT: "8188"
