@@ -195,6 +195,26 @@ Start with no extra arguments. If you run out of VRAM on large models such as Qw
 | `--lowvram` | Moves text encoders to the CPU |
 | `--disable-smart-memory` | Unloads models to system RAM between runs |
 
+ComfyUI's DynamicVRAM feature only runs on NVIDIA and AMD cards, so DynamicVRAM options (`--vram-headroom`, `--enable-dynamic-vram`, `--disable-dynamic-vram`) do nothing on the B50. It uses ComfyUI's standard model loading instead.
+
+### Performance tips for 16 GB
+
+Example timings on the B50 with **Qwen Image Edit 2509** (fp8 model, fp8 Qwen2.5-VL 7B text encoder, 4-step LoRA):
+
+| | Time |
+| --- | --- |
+| First run after starting | ~93 s (loading from disk and compiling GPU kernels for the first time) |
+| Later runs | ~45 s, of which ~28 s is sampling (~7 s/step) |
+
+The fp8 model is about 19.5 GB, so it doesn't fit in 16 GB. About 5.7 GB stays in system RAM and is streamed to the GPU on **every step**. Each new prompt also loads the 7.9 GB text encoder, which first pushes part of the main model out of VRAM. That shuffling costs roughly 15–20 s per run.
+
+Things to try:
+
+1. **Use a smaller GGUF version of the model** (Q4 / Q5, roughly 11–13 GB) with the [ComfyUI-GGUF](https://github.com/city96/ComfyUI-GGUF) custom node. It can fit almost entirely in VRAM. Quality drops slightly; compare the speed on your own workflow.
+2. **Try the comfy_kitchen Triton backend** with `CLI_ARGS=--enable-triton-backend`. ComfyUI leaves it off by default, and it's experimental on Intel. Compare s/it before and after, and remove it if you get errors.
+3. **Reuse the same prompt and input image.** ComfyUI caches the text encoder output and skips reloading it.
+4. **Give the host plenty of RAM.** Offloaded model weights live there. 32 GB is a sensible minimum for Qwen Image or Flux on this card.
+
 ### Volumes
 
 | Container path | Contents |
@@ -291,6 +311,29 @@ docker exec comfyui-intel-b50 python -c 'import torch; print(torch.__version__, 
 **Custom node errors:** nodes that need CUDA, NVIDIA-only libraries, CUDA-only Triton kernels or NVIDIA Flash Attention won't work on Intel GPUs.
 
 **`IntArrayRef ... SymInt` error with Qwen models:** make sure you're on an image built after the [Qwen VL fix](#qwen-image-edit-2509-crash-qwen-vl-vision-encoder).
+
+**Slow generation or `loaded partially ... offloaded` in the log:** the model doesn't fit in VRAM. See [Performance tips for 16 GB](#performance-tips-for-16-gb).
+
+**`Blocked by policy: /opt/ComfyUI/custom_nodes/comfyui-manager`:** a copy of the old standalone ComfyUI-Manager is in your custom nodes folder, for example from running the original comfyui-intel-xpu image on the same volume. This image uses the Manager built into ComfyUI, so the old copy is ignored. Delete it from the host path you mapped to `/custom_nodes`:
+
+```bash
+rm -rf /mnt/user/appdata/comfyui-intel-b50/custom_nodes/comfyui-manager
+```
+
+### Harmless log messages
+
+You can ignore these:
+
+| Message | Why it appears |
+| --- | --- |
+| `Could not autodetect AIMDO implementation, assuming Nvidia` | AIMDO powers DynamicVRAM, which only runs on NVIDIA and AMD. On Intel, ComfyUI uses standard model loading. |
+| `Found comfy_kitchen backend cuda/hip/ascend: {'available': False ...}` | Backends for other vendors' GPUs. On Intel, comfy_kitchen uses its `eager` backend (and `triton`, if enabled). |
+| `Found comfy_kitchen backend triton: {... 'disabled': True ...}` | Off by default. See [Performance tips](#performance-tips-for-16-gb). |
+| `The matrix sharing feature has been disabled because the matrix-nio dependency is not installed` | An optional Manager sharing feature. Add `matrix-nio` to `PIP_PACKAGES` if you want it. |
+| `No OpenGL_accelerate module loaded` | Optional speed-up for the OpenGL package; not used for generation. |
+| `setup plugin alembic.autogenerate...` | Database setup at startup. |
+| `UserWarning: Can't initialize Level Zero Sysman` | Only GPU monitoring is unavailable; the GPU itself works. Appears when the container can't read the GPU's monitoring interface. |
+| `model weight dtype torch.float8_e4m3fn, manual cast: torch.bfloat16` | The B50 has no native fp8 math, so fp8 weights are converted to bf16 as they're used. This is expected. |
 
 ---
 
