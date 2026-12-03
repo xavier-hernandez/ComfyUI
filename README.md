@@ -1,134 +1,307 @@
-<div align="center">
+# ComfyUI for the Intel Arc Pro B50
 
-# ComfyUI
+This is a fork of [ComfyUI](https://github.com/Comfy-Org/ComfyUI) tuned for the **Intel Arc Pro B50** (Battlemage), packaged as a Docker image for **Unraid**. It runs on native PyTorch XPU, with no CUDA and no IPEX.
 
-**The most powerful and modular AI engine for content creation.**
-
-[![Website](https://img.shields.io/badge/comfy.org-4285F4?style=flat)](https://www.comfy.org/)
-[![Discord](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Finvites%2Fcomfyorg%3Fwith_counts%3Dtrue&query=%24.approximate_member_count&logo=discord&logoColor=white&label=Discord&color=green&suffix=%20total)](https://discord.com/invite/comfyorg)
-[![Twitter](https://img.shields.io/twitter/follow/ComfyUI)](https://x.com/ComfyUI)
-<br>
-[![Release](https://img.shields.io/github/v/release/Comfy-Org/ComfyUI?style=flat&sort=semver)](https://docs.comfy.org/changelog)
-[![Downloads](https://img.shields.io/github/downloads/Comfy-Org/ComfyUI/total?style=flat)](https://github.com/Comfy-Org/ComfyUI/releases)
-
-<img width="1024" height="720" alt="ComfyDefaultWorkflow" src="https://github.com/user-attachments/assets/59232d56-277e-4144-9a77-9fc972925874" />
-
-</div>
-
-ComfyUI is the AI creation engine for visual professionals who demand control over every model, every parameter, and every output. Its powerful and modular node graph interface empowers creatives to generate images, videos, 3D models, audio, and more...
-
-- ComfyUI natively supports the latest open-source state of the art models.
-- It is by far the most optimized inference engine for diffusion models in the world with a focus on local consumer hardware.
-- Can run even the biggest open source models on as low as 4GB vram + 8GB ram relatively quickly (saturating your GPU compute) using our state of the art asynchronous weight streaming technology.
-- [Partner nodes](https://docs.comfy.org/tutorials/partner-nodes/overview#partner-nodes) provide access to the best closed source models such as Nano Banana, Seedance, Hunyuan3D, etc.
-- It is available on Windows, Linux, and macOS, locally with our [desktop application](https://www.comfy.org/download), our [portable install](docs/installation.md#windows-portable) or on our [cloud](https://www.comfy.org/cloud).
-- The most sophisticated workflows can be exposed through a simple UI thanks to App Mode.
-- It integrates seamlessly into production pipelines with our API endpoints.
-
-## Features
-
-- A visual node graph for building and reusing image, video, audio, 3D, and text workflows without code.
-- Broad native model support. This is a representative list; browse the [workflow library](https://comfy.org/workflows/) for maintained, ready-to-run templates.
-  - [Image generation](https://comfy.org/workflows/tag/text-to-image/): Stable Diffusion 1.5, SDXL, SD3.5, Flux.1, Flux.2, Qwen Image, Z-Image, Hunyuan Image 2.1, HiDream, Lumina Image 2.0, Chroma, Anima, LongCat Image, Ideogram 4, Krea 2, MageFlow, Microsoft Lens, PixelDiT, Kandinsky 5, Ernie Image and Moss Image.
-  - [Image editing](https://comfy.org/workflows/tag/image-edit/): Flux Kontext, Flux.2 Klein, Qwen Image Edit, HiDream E1.1 and O1, OmniGen2, Boogu, JoyImage Edit, MageFlow Edit, LongCat Image Edit, Fibo 2.0, Flux 3 image klein.
-  - [Video generation](https://comfy.org/workflows/tag/video-generation/): Wan 2.1 and 2.2, LTX-Video 2 and 2.3, HunyuanVideo 1.5, Kandinsky 5 Video, CogVideoX, Cosmos Predict2, Bernini-R, SCAIL 2, and Mochi.
-  - [Audio and video generation](https://comfy.org/workflows/): MiniMax H3 and LTX-AV.
-  - [Audio generation](https://comfy.org/workflows/tag/text-to-audio/): ACE-Step 1.5, Stable Audio 3, MiniMax Music 3 and Yue 2.
-  - [3D and vision](https://comfy.org/workflows/): Hunyuan3D 2.1, TripoSplat, SeedVR2, SUPIR, Depth Anything 3, MoGe, SAM 3 and 3.1, RT-DETRv4, and BiRefNet.
-  - [Text generation](https://comfy.org/workflows/tag/text-generation/): Gemma 3 and 4, Qwen3, Qwen3.5, and Qwen3-VL, including multimodal inputs.
-- Efficient local execution with asynchronous queueing, partial graph re-execution, smart VRAM and RAM management, model offloading, and support for quantized models.
-- Reusable subgraphs, workflow templates, [App Mode](https://docs.comfy.org/interface/app-mode), and a [local API](https://docs.comfy.org/development/comfyui-server/api-examples) for integrating workflows into applications.
-- Load complete checkpoints or separate diffusion models, VAEs, text encoders, LoRAs, ControlNets, adapters, and upscalers from supported model formats.
-- Built-in tools for inpainting, outpainting, reference conditioning, masks and compositing, model merging, upscaling, frame interpolation, segmentation, depth estimation, and media processing.
-- Save and load workflows as JSON. You can also drag any image, video, audio, or 3D file made with ComfyUI onto the canvas to get back the full workflow that made it, seeds included.
-- Runs fully offline: core does not download anything unless you request it. Use `--offline` to disable the optional paid [Comfy API nodes](https://docs.comfy.org/tutorials/api-nodes/overview) and force all built-in functionality to stay offline, or `--disable-partner-nodes` to only disable the API nodes.
-- Extend ComfyUI with custom nodes, installed and updated through [ComfyUI-Manager](docs/installation.md#comfyui-manager).
-- Configure additional model locations with [`extra_model_paths.yaml`](extra_model_paths.yaml.example).
-- Support for saving and loading high bit depth images and videos: 16 bit PNG images, 32 bit EXR, 10 bit AVIF are supported and more, including HDR.
-
-## Products
-
-| Product | Who it's for |
-| --- | --- |
-| [Comfy Desktop](https://www.comfy.org/download) | Anyone who wants ComfyUI running locally from a normal installer, on Windows or macOS. The easiest way to start. |
-| [Developer Platform](https://www.comfy.org/platform) | Developers who want to take Comfy to production. Deploy a workflow as an API endpoint that scales, or call thousands of models through one API. |
-| [Comfy Cloud](https://www.comfy.org/cloud) | Running Comfy without local hardware. Good for experimentation and lightweight workflows. |
-| [Comfy Agent](https://www.comfy.org/agent) | Describing what you want inside ComfyUI and having it plan, build and run the workflow, editing the canvas alongside you. |
-| [Comfy MCP](https://www.comfy.org/mcp) | Driving ComfyUI from an MCP client, local or cloud: generate media, search models, nodes and templates, and run real workflows. |
-| [Comfy CLI](https://www.comfy.org/cli) | Driving the whole engine from a terminal. Built for CI jobs, scripting, and piping outputs somewhere else. |
-| [Comfy Enterprise](https://www.comfy.org/enterprise) | Organizations standardizing ComfyUI across teams: one approved reproducible build everywhere, dedicated GPU capacity and SLAs, commercial licensing and security review. |
-
-## Installing
-
-### [Comfy Desktop](https://www.comfy.org/download) is the recommended way to install ComfyUI
-
-It is the easiest and best way to get started, on Windows and macOS.
-
-Other paths:
-
-- **[Windows Portable](docs/installation.md#windows-portable)** for a self-contained build you can unzip and run.
-- **[Comfy Cloud](https://www.comfy.org/cloud)** if you would rather not run it locally at all.
-- **[comfy-cli](https://www.comfy.org/cli)** if you prefer a CLI: `pip install comfy-cli && comfy install`.
-- **[Developer Platform](https://www.comfy.org/platform)** if you are deploying a workflow as a production API endpoint rather than running the app yourself.
-- **Manual install**, below, when you need control over your Python and Torch versions.
-
-### Manual install
-
-First you need a python environment with a working pytorch, you can find instructions for that in the [docs/installation.md](docs/installation.md).
-
-```bash
-git clone https://github.com/Comfy-Org/ComfyUI.git
-cd ComfyUI
-pip install -r requirements.txt
-python main.py
+```text
+ghcr.io/xavier-hernandez/comfyui-intel-b50:latest
 ```
 
-Python 3.12 to 3.14 are recommended. Python 3.15 works but there may be dependency and custom nodes issues. torch 2.7 is minimally supported and cu130 or above is required on Nvidia 20 series and above; if your pytorch is more than 6 months old, please update it.
+The image is rebuilt automatically on every push to the `Intel-Arc-Pro-B50` branch.
 
-Put your checkpoints in `models/checkpoints` and your VAE in `models/vae`.
+> For general ComfyUI documentation (nodes, workflows, models), see the [upstream ComfyUI README](https://github.com/Comfy-Org/ComfyUI#readme) and [docs.comfy.org](https://docs.comfy.org/).
 
-**[docs/installation.md](docs/installation.md) has the full detail:** PyTorch commands
-for NVIDIA, AMD ROCm on Linux and Windows, Intel Arc, Apple Silicon, Huawei Ascend NPU,
-Cambricon MLU and Iluvatar Corex, plus ComfyUI-Manager setup, portable builds, previews
-and TLS.
+---
+
+## Where this comes from
+
+This branch combines two projects.
+
+| Source | What it provides | License |
+| --- | --- | --- |
+| [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) | The application itself. This branch is a fork of it and is kept in sync by merging upstream `master`. | GPL-3.0 |
+| [heroeswearkapes/comfyui-intel-xpu](https://github.com/heroeswearkapes/comfyui-intel-xpu) | The Docker setup for Intel Arc on Unraid: Dockerfile, entrypoint, `PIP_PACKAGES` helper and its tests, and the CLI argument reference. Copied into [`docker/`](docker/). | MIT ([docker/LICENSE](docker/LICENSE)) |
+
+### Changes from the original Docker project
+
+- **Built from this repository.** The original image downloads the latest upstream ComfyUI during the build. This image copies the code on this branch instead, so the Intel fixes below are included.
+- **Built-in ComfyUI Manager.** The image uses the Manager that ships with ComfyUI (`--enable-manager`, installed from `manager_requirements.txt`). The original cloned the legacy Manager into `custom_nodes`.
+- **Workflows and settings survive recreating the container.** ComfyUI's user folder (saved workflows, settings, database) now lives in `/config/user`. In the original image it stayed inside the container.
+- **Up-to-date model folders.** Model subfolders are created from this ComfyUI version's own `models/` list, so newer folders such as `audio_encoders` and `latent_upscale_models` are included.
+- **Torch stays on the Intel build.** The Intel GPU build of PyTorch is locked while ComfyUI's requirements install, so pip can't replace it with the NVIDIA (CUDA) build from PyPI.
+- **Automated builds.** A GitHub Actions workflow builds the image and publishes it to GitHub Container Registry.
+
+---
+
+## Intel XPU fixes in this branch
+
+### Qwen Image Edit 2509 crash (Qwen VL vision encoder)
+
+**Symptom:** encoding an image with Qwen Image Edit 2509, or any Qwen2.5-VL vision encoder, failed with:
+
+```text
+RuntimeError: IntArrayRef contains an int that cannot be represented as a SymInt: -5133761456485746282
+```
+
+**Cause:** on Intel XPU, `torch.unique_consecutive` returns invalid values for the vision encoder's window sequence lengths. `torch.split` then receives a garbage length and fails.
+
+**Fix:** in [comfy/text_encoders/qwen_vl.py](comfy/text_encoders/qwen_vl.py), that call now runs on the CPU, and the result moves back to the GPU:
+
+```python
+cu_window_seqlens = torch.unique_consecutive(cu_window_seqlens.cpu()).to(cu_window_seqlens.device)
+```
+
+The tensor holds only a few numbers, so this costs nothing measurable, and it behaves the same on other GPUs.
+
+> **Note:** `torch.unique_consecutive` is also used in the 3D mesh post-processing nodes (`comfy_extras/mesh3d/postprocess/`). If those nodes fail on XPU with similar errors, it is probably the same bug.
+
+---
+
+## Running the image
+
+### Host requirements
+
+- An Intel Arc Pro B50 working on the host, using the **`xe`** kernel driver
+- Docker (Unraid's built-in Docker works)
+- The B50's render device, usually `/dev/dri/renderD128`
+
+Check the driver:
+
+```bash
+lspci -nnk | grep -A4 -Ei 'VGA|Display'
+# look for: Kernel driver in use: xe
+```
+
+Find the render device. If the host has more than one GPU, match each device's PCI address against `lspci`:
+
+```bash
+ls -la /dev/dri/
+for r in /dev/dri/renderD*; do echo "== $r"; udevadm info -q property -n "$r" | grep PCI_SLOT_NAME; done
+```
+
+### Pulling the image from GitHub Container Registry
+
+New packages on GitHub Container Registry (GHCR) are **private**. Do one of the following:
+
+- **Make it public:** GitHub → your profile → **Packages** → `comfyui-intel-b50` → **Package settings** → **Change visibility** → Public.
+- **Or log in:** create a GitHub personal access token with `read:packages`, then on the host run:
+  ```bash
+  docker login ghcr.io -u xavier-hernandez
+  ```
+
+### Unraid (recommended)
+
+1. Copy the template [docker/unraid/comfyui-intel-b50.xml](docker/unraid/comfyui-intel-b50.xml) to the Unraid flash drive:
+   ```bash
+   wget -O /boot/config/plugins/dockerMan/templates-user/my-comfyui-intel-b50.xml \
+     https://raw.githubusercontent.com/xavier-hernandez/ComfyUI/Intel-Arc-Pro-B50/docker/unraid/comfyui-intel-b50.xml
+   ```
+2. **Docker → Add Container → Template:** choose `ComfyUI-Intel-B50`.
+3. Check **Intel GPU** (default `/dev/dri/renderD128`) and the storage paths. The defaults are:
+
+   | Setting | Host path |
+   | --- | --- |
+   | Models | `/mnt/user/AI/comfyui/models` |
+   | Input | `/mnt/user/AI/comfyui/input` |
+   | Output | `/mnt/user/AI/comfyui/output` |
+   | Config (advanced) | `/mnt/user/appdata/comfyui-intel-b50/config` |
+   | Custom Nodes (advanced) | `/mnt/user/appdata/comfyui-intel-b50/custom_nodes` |
+
+4. Click **Apply**, then open the WebUI at `http://UNRAID-IP:8188`.
+
+The template already adds `--ipc=host`.
+
+### Docker CLI
+
+```bash
+docker run -d \
+  --name comfyui-intel-b50 \
+  --device=/dev/dri/renderD128:/dev/dri/renderD128 \
+  --ipc=host \
+  -p 8188:8188 \
+  -v /mnt/user/appdata/comfyui-intel-b50/config:/config \
+  -v /mnt/user/appdata/comfyui-intel-b50/custom_nodes:/custom_nodes \
+  -v /mnt/user/AI/comfyui/models:/models \
+  -v /mnt/user/AI/comfyui/input:/input \
+  -v /mnt/user/AI/comfyui/output:/output \
+  --restart unless-stopped \
+  ghcr.io/xavier-hernandez/comfyui-intel-b50:latest
+```
+
+### Docker Compose
+
+Run these from the repository root (see [docker/docker-compose.yml](docker/docker-compose.yml)):
+
+```bash
+docker compose -f docker/docker-compose.yml up -d           # use the published image
+docker compose -f docker/docker-compose.yml up -d --build   # build from your checkout
+```
+
+### Checking that the GPU is detected
+
+```bash
+docker logs -f comfyui-intel-b50
+```
+
+A working start looks like this:
+
+```text
+XPU available: True
+XPU device count: 1
+XPU 0: Intel(R) Graphics [...]
+...
+Device: xpu:0 Intel(R) Graphics
+```
+
+---
+
+## Configuration
+
+### Environment variables
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `COMFYUI_PORT` | `8188` | Port ComfyUI listens on inside the container |
+| `ENABLE_MANAGER` | `true` | Start ComfyUI with the built-in Manager (`--enable-manager`). Set `false` to turn it off. |
+| `CLI_ARGS` | *(empty)* | Extra ComfyUI arguments, for example `--reserve-vram 1` |
+| `PIP_PACKAGES` | *(empty)* | Extra Python packages to install at startup, for example `opencv-python imageio_ffmpeg` |
+
+`CLI_ARGS` and `PIP_PACKAGES` are split like a shell command line (quotes work; variables and globs are not expanded). The pip download cache lives in `/config/pip-cache`, so recreating the container doesn't download everything again. For the full details, see the [original project's notes](https://github.com/heroeswearkapes/comfyui-intel-xpu#additional-python-packages).
+
+All ComfyUI arguments are listed in [docker/docs/comfyui-cli-arguments.md](docker/docs/comfyui-cli-arguments.md), or run:
+
+```bash
+docker exec comfyui-intel-b50 python /opt/ComfyUI/main.py --help
+```
+
+### Suggested arguments for the B50 (16 GB)
+
+Start with no extra arguments. If you run out of VRAM on large models such as Qwen Image, Flux or video models, try these in order:
+
+| `CLI_ARGS` | Effect |
+| --- | --- |
+| `--reserve-vram 1` | Leaves about 1 GB free for the driver and display |
+| `--cpu-vae` | Runs the VAE on the CPU (slower decode, saves VRAM) |
+| `--lowvram` | Moves text encoders to the CPU |
+| `--disable-smart-memory` | Unloads models to system RAM between runs |
+
+### Volumes
+
+| Container path | Contents |
+| --- | --- |
+| `/models` | Models. Standard subfolders (`checkpoints`, `diffusion_models`, `text_encoders`, `vae`, `loras`, …) are created automatically. |
+| `/input` | Input images |
+| `/output` | Generated output |
+| `/custom_nodes` | Custom nodes, kept across image updates |
+| `/config` | `user/` (workflows, settings, database) and `pip-cache/` |
+
+---
+
+## Downloading models
+
+The image includes the Hugging Face CLI (`hf`) and `aria2c`.
+
+```bash
+# Hugging Face
+docker exec comfyui-intel-b50 \
+  hf download stabilityai/stable-diffusion-xl-base-1.0 \
+  sd_xl_base_1.0.safetensors \
+  --local-dir /models/checkpoints
+# Note: --local-dir keeps the repo's folder structure; files inside
+# subfolders (e.g. split_files/...) must be moved up afterwards.
+
+# Any URL, resumable, 8 connections
+docker exec comfyui-intel-b50 \
+  aria2c -c -x 8 -s 8 -d /models/checkpoints "MODEL_DOWNLOAD_URL"
+```
+
+For gated models, pass `HF_TOKEN` as an environment variable. Never bake a token into the image.
+
+---
+
+## Updating
+
+ComfyUI is part of the image. **Don't update ComfyUI from the Manager** (it reports "isn't a git repo"; that's expected). To update:
+
+- **Unraid:** Docker tab → **Check for Updates** → **Apply Update**.
+- **CLI:** `docker pull ghcr.io/xavier-hernandez/comfyui-intel-b50:latest`, then recreate the container with the same volumes.
+
+Every image also has fixed tags, so you can roll back:
+
+```text
+ghcr.io/xavier-hernandez/comfyui-intel-b50:<short-sha>
+ghcr.io/xavier-hernandez/comfyui-intel-b50:YYYY.MM.DD-<sha>
+```
+
+### Pulling in new upstream ComfyUI releases
+
+```bash
+git checkout Intel-Arc-Pro-B50
+git fetch upstream          # upstream = https://github.com/Comfy-Org/ComfyUI.git
+git merge upstream/master
+git push origin Intel-Arc-Pro-B50   # triggers a new image build
+```
+
+This README replaces upstream's, so `README.md` may conflict when you merge. Keep this version when it does.
+
+---
 
 ## Troubleshooting
 
-Here are the most common things you can do to fix ComfyUI performance and other issues:
+**`XPU available: False`**
 
-* Nvidia: Make sure you are on pytorch cu130 or higher.
-* Remove all GGUF related nodes and models and delete them completely from your system. Use ComfyUI native formats like convrot int8 or w6a8 instead, they will be more than 2x faster.
-* Try the --disable-all-custom-nodes to disable all your custom nodes. Temporarily renaming the custom_nodes directory also works.
-* Remove all command line flags from ComfyUI. All of the command line flags that people claim improve performance do the opposite.
+```bash
+docker exec comfyui-intel-b50 ls -la /dev/dri
+docker exec comfyui-intel-b50 python -c 'import torch; print(torch.__version__, torch.xpu.is_available(), torch.xpu.device_count())'
+```
 
-## Contributing
+- The render device must be passed in (`--device /dev/dri/renderD128`), and it must be the B50's node.
+- The host must use the `xe` driver (`lspci -nnk`).
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for how to ask questions, report issues, open pull
-requests, and how releases are cut across core, Desktop and the frontend.
+**Out of memory / `Device_Lost`:** try the [suggested arguments](#suggested-arguments-for-the-b50-16-gb), or use smaller (fp8 / GGUF) model variants.
 
-## Community
+**Custom node errors:** nodes that need CUDA, NVIDIA-only libraries, CUDA-only Triton kernels or NVIDIA Flash Attention won't work on Intel GPUs.
 
-Ask questions in [#help or #feedback on Discord](https://comfy.org/discord).
+**`IntArrayRef ... SymInt` error with Qwen models:** make sure you're on an image built after the [Qwen VL fix](#qwen-image-edit-2509-crash-qwen-vl-vision-encoder).
 
-_psst, we're hiring:_ [comfy.org/careers](https://www.comfy.org/careers)
+---
 
-## References
+## Building and CI
 
-| Resource | Link |
-| --- | --- |
-| Documentation | https://docs.comfy.org |
-| Installing (this repo) | [docs/installation.md](docs/installation.md) |
-| Keyboard shortcuts | https://docs.comfy.org/interface/shortcuts |
-| Launch / startup flags | https://docs.comfy.org/development/comfyui-server/startup-flags |
-| Changelog | https://docs.comfy.org/changelog |
-| Workflow templates | https://comfy.org/workflows |
-| Older example workflows | https://comfyanonymous.github.io/ComfyUI_examples/ |
-| Built-in node reference | https://docs.comfy.org/built-in-nodes/overview |
-| Writing custom nodes | https://docs.comfy.org/custom-nodes/overview |
-| Prompt syntax: weighting, `{wildcards}`, `embedding:`, `//` comments | https://docs.comfy.org/built-in-nodes/ClipTextEncode |
-| Recovering a workflow from generated media | https://docs.comfy.org/development/api-development/workflow-metadata |
-| Troubleshooting | https://docs.comfy.org/troubleshooting/overview |
-| Which GPU should I buy? | https://github.com/Comfy-Org/ComfyUI/wiki/Which-GPU-should-I-buy-for-ComfyUI |
-| Blog | https://blog.comfy.org |
-| Discord | https://comfy.org/discord |
-| Frontend repository | https://github.com/Comfy-Org/ComfyUI_frontend |
+Build locally from the repository root:
+
+```bash
+docker build -f docker/Dockerfile -t comfyui-intel-b50 .
+```
+
+[.github/workflows/docker-intel-b50.yml](.github/workflows/docker-intel-b50.yml) runs on every push to `Intel-Arc-Pro-B50` (or by hand from the Actions tab). It:
+
+1. Runs the `PIP_PACKAGES` helper tests and checks `entrypoint.sh` syntax.
+2. Builds the image for `linux/amd64` with layer caching.
+3. Pushes it to `ghcr.io/xavier-hernandez/comfyui-intel-b50` with the tags `latest`, `<short-sha>` and `YYYY.MM.DD-<sha>`.
+
+Upstream ComfyUI's own checks (for example ruff linting) also run on pushes.
+
+### Repository layout for this fork
+
+```text
+docker/
+├── Dockerfile               image build (context = repo root)
+├── entrypoint.sh            startup: GPU check, folders, pip packages, launch
+├── docker-compose.yml
+├── scripts/pip_packages.py  PIP_PACKAGES installer with persistent cache
+├── tests/                   helper tests (Linux only)
+├── docs/                    ComfyUI CLI argument reference
+├── unraid/                  Unraid container template
+└── LICENSE                  MIT license of the original Docker project
+.dockerignore
+.github/workflows/docker-intel-b50.yml
+```
+
+---
+
+## License
+
+- ComfyUI and this fork's changes to it: [GPL-3.0](LICENSE).
+- Docker files adapted from [heroeswearkapes/comfyui-intel-xpu](https://github.com/heroeswearkapes/comfyui-intel-xpu): MIT, see [docker/LICENSE](docker/LICENSE).
+
+This is an independent community build, not an official ComfyUI, Intel, PyTorch or Unraid project.
