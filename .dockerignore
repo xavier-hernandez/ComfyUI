@@ -13,7 +13,6 @@ tests
 tests-unit
 docker/tests
 docker/docs
-docker/unraid
 user/
 temp/
 output/*

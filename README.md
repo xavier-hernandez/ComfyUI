@@ -90,25 +90,34 @@ New packages on GitHub Container Registry (GHCR) are **private**. Do one of the 
 
 ### Unraid (recommended)
 
-1. Copy the template [docker/unraid/comfyui-intel-b50.xml](docker/unraid/comfyui-intel-b50.xml) to the Unraid flash drive:
-   ```bash
-   wget -O /boot/config/plugins/dockerMan/templates-user/my-comfyui-intel-b50.xml \
-     https://raw.githubusercontent.com/xavier-hernandez/ComfyUI/Intel-Arc-Pro-B50/docker/unraid/comfyui-intel-b50.xml
-   ```
-2. **Docker → Add Container → Template:** choose `ComfyUI-Intel-B50`.
-3. Check **Intel GPU** (default `/dev/dri/renderD128`) and the storage paths. The defaults are:
+1. **Docker → Add Container**, then turn on **Advanced View** (top right).
+2. Fill in the basics:
 
-   | Setting | Host path |
+   | Field | Value |
    | --- | --- |
-   | Models | `/mnt/user/AI/comfyui/models` |
-   | Input | `/mnt/user/AI/comfyui/input` |
-   | Output | `/mnt/user/AI/comfyui/output` |
-   | Config (advanced) | `/mnt/user/appdata/comfyui-intel-b50/config` |
-   | Custom Nodes (advanced) | `/mnt/user/appdata/comfyui-intel-b50/custom_nodes` |
+   | Name | `comfyui-intel-b50` |
+   | Repository | `ghcr.io/xavier-hernandez/comfyui-intel-b50:latest` |
+   | Network Type | `Bridge` |
+   | WebUI | `http://[IP]:[PORT:8188]/` |
+   | Extra Parameters | `--ipc=host` |
+
+3. Use **Add another Path, Port, Variable, Label or Device** for each row below:
+
+   | Config Type | Name | Container value | Host value |
+   | --- | --- | --- | --- |
+   | Port | WebUI | `8188` | `8188` |
+   | Device | Intel GPU | — | `/dev/dri/renderD128` (your B50's render node) |
+   | Path | Models | `/models` | `/mnt/user/AI/comfyui/models` |
+   | Path | Input | `/input` | `/mnt/user/AI/comfyui/input` |
+   | Path | Output | `/output` | `/mnt/user/AI/comfyui/output` |
+   | Path | Config | `/config` | `/mnt/user/appdata/comfyui-intel-b50/config` |
+   | Path | Custom Nodes | `/custom_nodes` | `/mnt/user/appdata/comfyui-intel-b50/custom_nodes` |
+
+   The host paths are suggestions; use any shares you like. You can also add the optional [environment variables](#environment-variables) as **Variable** entries.
 
 4. Click **Apply**, then open the WebUI at `http://UNRAID-IP:8188`.
 
-The template already adds `--ipc=host`.
+Unraid saves these settings as a template under **Add Container → Template → User templates**, so you can reinstall it later with the same settings.
 
 ### Docker CLI
 
@@ -291,7 +300,6 @@ docker/
 ├── scripts/pip_packages.py  PIP_PACKAGES installer with persistent cache
 ├── tests/                   helper tests (Linux only)
 ├── docs/                    ComfyUI CLI argument reference
-├── unraid/                  Unraid container template
 └── LICENSE                  MIT license of the original Docker project
 .dockerignore
 .github/workflows/docker-intel-b50.yml
