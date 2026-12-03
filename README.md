@@ -28,6 +28,7 @@ This branch combines two projects.
 - **Workflows and settings survive recreating the container.** ComfyUI's user folder (saved workflows, settings, database) now lives in `/config/user`. In the original image it stayed inside the container.
 - **Up-to-date model folders.** Model subfolders are created from this ComfyUI version's own `models/` list, so newer folders such as `audio_encoders` and `latent_upscale_models` are included.
 - **Torch stays on the Intel build.** The Intel GPU build of PyTorch is locked while ComfyUI's requirements install, so pip can't replace it with the NVIDIA (CUDA) build from PyPI.
+- **Slimmed for Intel.** The image is about 1.8 GB smaller (10.1 GB → 8.3 GB unpacked). Triton's NVIDIA toolchain and comfy_kitchen's CUDA and AMD kernels are removed, and the oneAPI libraries that pip installs two or three times are stored once, as hardlinks.
 - **Automated builds.** A GitHub Actions workflow builds the image and publishes it to GitHub Container Registry.
 
 ---
