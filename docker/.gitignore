@@ -1,0 +1,3 @@
+# Holds secrets such as HF_TOKEN for docker-compose.yml
+.env
+.env.*

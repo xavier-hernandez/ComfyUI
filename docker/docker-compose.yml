@@ -27,6 +27,9 @@ services:
 
     environment:
       COMFYUI_PORT: "8188"
+      # Hugging Face token for gated/private models. Put HF_TOKEN=hf_... in
+      # docker/.env (git-ignored) rather than writing the token here.
+      HF_TOKEN: ${HF_TOKEN:-}
       # ENABLE_MANAGER: "false"
       # CLI_ARGS: "--reserve-vram 1"
       # PIP_PACKAGES: "opencv-python imageio_ffmpeg"

@@ -173,6 +173,7 @@ Device: xpu:0 Intel(R) Graphics
 | `ENABLE_MANAGER` | `true` | Start ComfyUI with the built-in Manager (`--enable-manager`). Set `false` to turn it off. |
 | `CLI_ARGS` | *(empty)* | Extra ComfyUI arguments, for example `--reserve-vram 1` |
 | `PIP_PACKAGES` | *(empty)* | Extra Python packages to install at startup, for example `opencv-python imageio_ffmpeg` |
+| `HF_TOKEN` | *(empty)* | Hugging Face access token for gated or private models. Used by `hf` and by any node that downloads from Hugging Face. See [Hugging Face token](#hugging-face-token). |
 
 `CLI_ARGS` and `PIP_PACKAGES` are split like a shell command line (quotes work; variables and globs are not expanded). The pip download cache lives in `/config/pip-cache`, so recreating the container doesn't download everything again. For the full details, see the [original project's notes](https://github.com/heroeswearkapes/comfyui-intel-xpu#additional-python-packages).
 
@@ -223,7 +224,25 @@ docker exec comfyui-intel-b50 \
   aria2c -c -x 8 -s 8 -d /models/checkpoints "MODEL_DOWNLOAD_URL"
 ```
 
-For gated models, pass `HF_TOKEN` as an environment variable. Never bake a token into the image.
+### Hugging Face token
+
+Some models (for example FLUX.1-dev or Stable Diffusion 3.5) are **gated**: you have to accept their license on huggingface.co, and downloads need a token. Public models work without one.
+
+1. Create a **Read** token at [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens), and accept the license on each gated model's page.
+2. Give it to the container as `HF_TOKEN`:
+   - **Unraid:** in the container's settings, **Add another Path, Port, Variable…** → Config Type **Variable**, Key `HF_TOKEN`, Value `hf_...`. Unraid lets you mask the value.
+   - **Docker Compose:** create `docker/.env` next to the compose file, containing:
+     ```text
+     HF_TOKEN=hf_your_token_here
+     ```
+     `docker/.env` is git-ignored, so the token never ends up in the repository.
+   - **Docker CLI:** add `-e HF_TOKEN=hf_...` to `docker run`.
+3. Check it works:
+   ```bash
+   docker exec comfyui-intel-b50 hf auth whoami
+   ```
+
+Never put the token in the Dockerfile, the compose file or anything else you commit, and never bake it into the image.
 
 ---
 
