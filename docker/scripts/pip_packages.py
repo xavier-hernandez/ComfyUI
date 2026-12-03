@@ -1,3 +1,5 @@
+# Prints are the container startup log.
+# ruff: noqa: T201
 """Cache PIP_PACKAGES artifacts, never the installed application environment."""
 
 import hashlib
