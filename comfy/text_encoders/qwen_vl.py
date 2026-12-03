@@ -451,7 +451,9 @@ class Qwen2VLVisionTransformer(nn.Module):
 
         window_index, cu_window_seqlens = self.get_window_index(image_grid_thw)
         cu_window_seqlens = torch.tensor(cu_window_seqlens, device=hidden_states.device)
-        cu_window_seqlens = torch.unique_consecutive(cu_window_seqlens)
+        # Done on the CPU: unique_consecutive on Intel XPU returns garbage values here
+        # ("IntArrayRef contains an int that cannot be represented as a SymInt" in torch.split).
+        cu_window_seqlens = torch.unique_consecutive(cu_window_seqlens.cpu()).to(cu_window_seqlens.device)
 
         position_embeddings = self.get_position_embeddings(image_grid_thw, hidden_states.device)
 
