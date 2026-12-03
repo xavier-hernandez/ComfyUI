@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>ComfyUI-Intel-B50</Name>
+  <Repository>ghcr.io/xavier-hernandez/comfyui-intel-b50:latest</Repository>
+  <Registry>https://github.com/xavier-hernandez/ComfyUI/pkgs/container/comfyui-intel-b50</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/xavier-hernandez/ComfyUI/tree/Intel-Arc-Pro-B50/docker</Support>
+  <Project>https://github.com/xavier-hernandez/ComfyUI/tree/Intel-Arc-Pro-B50</Project>
+  <Overview>ComfyUI with native PyTorch XPU acceleration for the Intel Arc Pro B50, built from the Intel-Arc-Pro-B50 branch.</Overview>
+  <Category>AI: Tools:</Category>
+  <WebUI>http://[IP]:[PORT:8188]/</WebUI>
+  <ExtraParams>--ipc=host</ExtraParams>
+  <Config Name="WebUI Port" Target="8188" Default="8188" Mode="tcp" Description="ComfyUI web interface" Type="Port" Display="always" Required="true" Mask="false">8188</Config>
+  <Config Name="Intel GPU" Target="/dev/dri/renderD128" Default="/dev/dri/renderD128" Mode="" Description="Render node of the Arc Pro B50 (check with ls -la /dev/dri)" Type="Device" Display="always" Required="true" Mask="false">/dev/dri/renderD128</Config>
+  <Config Name="Models" Target="/models" Default="/mnt/user/AI/comfyui/models" Mode="rw" Description="Model files" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/AI/comfyui/models</Config>
+  <Config Name="Input" Target="/input" Default="/mnt/user/AI/comfyui/input" Mode="rw" Description="Input images" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/AI/comfyui/input</Config>
+  <Config Name="Output" Target="/output" Default="/mnt/user/AI/comfyui/output" Mode="rw" Description="Generated images" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/AI/comfyui/output</Config>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/comfyui-intel-b50/config" Mode="rw" Description="User settings, workflows, database and pip cache" Type="Path" Display="advanced" Required="true" Mask="false">/mnt/user/appdata/comfyui-intel-b50/config</Config>
+  <Config Name="Custom Nodes" Target="/custom_nodes" Default="/mnt/user/appdata/comfyui-intel-b50/custom_nodes" Mode="rw" Description="Custom nodes" Type="Path" Display="advanced" Required="true" Mask="false">/mnt/user/appdata/comfyui-intel-b50/custom_nodes</Config>
+  <Config Name="Enable ComfyUI Manager" Target="ENABLE_MANAGER" Default="true" Mode="" Description="true or false" Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+  <Config Name="Additional ComfyUI CLI Arguments" Target="CLI_ARGS" Default="" Mode="" Description="Appended to the ComfyUI command line, e.g. --reserve-vram 1" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Additional Python Packages" Target="PIP_PACKAGES" Default="" Mode="" Description="Installed with pip at startup" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+</Container>

@@ -1,0 +1,36 @@
+# Run from the repository root:
+#   docker compose -f docker/docker-compose.yml up -d          # use the published image
+#   docker compose -f docker/docker-compose.yml up -d --build  # build locally
+services:
+  comfyui:
+    image: ghcr.io/xavier-hernandez/comfyui-intel-b50:latest
+    container_name: comfyui-intel-b50
+
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      args:
+        UBUNTU_VERSION: "26.04"
+
+    devices:
+      - /dev/dri/renderD128:/dev/dri/renderD128
+
+    ports:
+      - "8188:8188"
+
+    volumes:
+      - ./data/config:/config
+      - ./data/models:/models
+      - ./data/input:/input
+      - ./data/output:/output
+      - ./data/custom_nodes:/custom_nodes
+
+    environment:
+      COMFYUI_PORT: "8188"
+      # ENABLE_MANAGER: "false"
+      # CLI_ARGS: "--reserve-vram 1"
+      # PIP_PACKAGES: "opencv-python imageio_ffmpeg"
+
+    ipc: host
+
+    restart: unless-stopped
